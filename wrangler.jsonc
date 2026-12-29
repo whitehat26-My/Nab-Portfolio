@@ -1,6 +1,6 @@
 {
   // Static site: no Worker script, Cloudflare serves the files in ./site
-  "name": "nabilah-portfolio",
+  "name": "nab-portfolio",
   "compatibility_date": "2026-12-17",
   "assets": { "directory": "./site" }
 }
