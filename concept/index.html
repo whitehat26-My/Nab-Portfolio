@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nab portfolio concept</title>
+<meta name="claude:search" content="A concept for a personal portfolio website with one interactive 3D sculpture. Scrolling turns the sculpture so that it reads as the letter N, then A, then B, beside sections for work, about and contact. White and deep teal with coral and yellow. Text is sample content.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#06201f);--ink:light-dark(#0b2a2c,#e8f3f0);--soft:light-dark(#47625f,#a3bfba);
+  --rule:light-dark(#c9d8d5,#25484a);--link:light-dark(#b83a1e,#ff8a6c);
+  --field:#0d3b40;--front:#bfe6e1;--side:#f2674a;--top:#ffd27a;--stage:50vw}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 "Familjen Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,dl,dd,ul{margin:0}
+h1,h2{font-weight:600;letter-spacing:-.025em;line-height:1.05;text-wrap:balance}
+h1{font-size:clamp(34px,4.6vw,60px)}
+h2{font-size:clamp(30px,3.4vw,44px)}
+h3{font-size:22px;font-weight:600;line-height:1.2;letter-spacing:-.01em}
+a{color:inherit;text-underline-offset:.2em}
+:focus-visible{outline:3px solid var(--side);outline-offset:3px}
+
+.shell{display:grid;grid-template-columns:minmax(0,1fr) var(--stage)}
+main{grid-area:1/1;padding-inline:max(24px,calc((100vw - 1320px)/2)) clamp(24px,4vw,64px)}
+.stage{grid-area:1/2;position:sticky;top:0;height:100svh;background:var(--field);color:#e8f3f0;overflow:hidden}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}
+.stage canvas:active{cursor:grabbing}
+.stage p{position:absolute;inset:auto 24px 22px;font-size:15px;pointer-events:none}
+.plain{display:none;position:absolute;inset:0;place-content:center;font-size:22vw;font-weight:700;line-height:1;color:var(--front)}
+.no3d .plain{display:grid}.no3d canvas{display:none}
+
+header{display:flex;flex-wrap:wrap;gap:4px 22px;align-items:center;padding-block:18px}
+header b{font-size:20px;margin-right:auto}
+header a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+header a:hover,header a[aria-current]{text-decoration:underline;text-decoration-thickness:2px}
+
+section{min-height:100svh;padding-block:clamp(48px,9vh,110px);display:flex;flex-direction:column;justify-content:center;gap:26px}
+#top{min-height:calc(100svh - 80px);padding-top:0}
+.lead{font-size:clamp(18px,1.6vw,21px);max-width:34em;color:var(--soft)}
+.go{display:flex;flex-wrap:wrap;gap:12px}
+.go a,button{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border:2px solid var(--ink);border-radius:4px;font-family:inherit;font-size:17px;font-weight:600;line-height:1;text-decoration:none;background:none;color:var(--ink);cursor:pointer}
+.go a:first-child{background:var(--ink);color:var(--bg)}
+.go a:hover,button:hover{border-color:var(--side)}
+.note{font-size:14px;color:var(--soft)}
+
+details{border-top:1px solid var(--rule)}
+details:last-of-type{border-bottom:1px solid var(--rule)}
+summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding-block:18px}
+summary::-webkit-details-marker{display:none}
+summary span{color:var(--soft);grid-column:1}
+summary::after{content:"Read";grid-area:1/2/3/3;align-self:center;color:var(--link);font-weight:600}
+details[open] summary::after{content:"Close"}
+summary:hover h3{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.2em}
+dl{display:grid;gap:12px;padding-bottom:24px;max-width:36em}
+dt{font-weight:600}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:28px}
+.two ul{list-style:none;padding:0}
+.two li{padding-block:8px;border-top:1px solid var(--rule)}
+.two h3{margin-bottom:10px;font-size:18px}
+.mail{font-size:clamp(22px,2.4vw,32px);font-weight:600;overflow-wrap:anywhere}
+footer{padding-block:24px;font-size:14px;color:var(--soft)}
+
+@media(max-width:640px){
+  html{scroll-padding-top:42svh}
+  .shell{display:block}
+  .stage{height:42svh;z-index:2}
+  .stage p{inset:auto 16px 10px;font-size:14px}
+  main{padding-inline:20px}
+  section,#top{min-height:58svh;padding-block:36px;justify-content:flex-start}
+  #top{padding-top:8px}
+  #contact{min-height:calc(58svh - 20px)}
+  header{gap:0 16px;padding-block:8px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="stage" id="stage">
+    <canvas id="view" role="img" aria-label="A sculpture of stacked plates. It reads as the letter N from the front, A from the side and B from above."></canvas>
+    <div class="plain" aria-hidden="true">NAB</div>
+    <p id="cap">One object, three sides. Drag to turn it.</p>
+  </div>
+  <main>
+    <header>
+      <b>Nab</b>
+      <a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a>
+    </header>
+
+    <section id="top">
+      <h1>I design and build websites that small teams can run themselves.</h1>
+      <p class="lead">I take a project from first sketch to live site, then hand over something you can update without calling me.</p>
+      <div class="go"><a href="#work">See the work</a><a href="#contact">Get in touch</a></div>
+      <p class="note">Concept page. The role, projects and contact details are sample content.</p>
+    </section>
+
+    <section id="work">
+      <h2>Selected work</h2>
+      <div id="jobs"></div>
+    </section>
+
+    <section id="about">
+      <h2>I ask what the page has to do before I ask how it should look.</h2>
+      <p class="lead">Most projects start with a messy folder and a deadline. I sort the content first, agree on one goal per page, and test on a cheap phone before a big screen.</p>
+      <div class="two">
+        <div><h3>What I do</h3><ul><li>Website design</li><li>Front-end development</li><li>3D and motion for the web</li></ul></div>
+        <div><h3>How a project runs</h3><ul><li>Agree the goal and the content</li><li>Prototype in the browser</li><li>Launch, measure, hand over</li></ul></div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2>Tell me what you need and when you need it.</h2>
+      <p class="lead">A short email is enough to start. Include a link to your current site if you have one.</p>
+      <p class="mail" id="mail">hello@example.com</p>
+      <div class="go"><button id="copy" type="button">Copy email address</button></div>
+    </section>
+    <footer>Nab portfolio concept</footer>
+  </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+
+/* ---------- content: replace with real projects ---------- */
+const JOBS=[
+ ['Kedai Pagi','Ordering site for a breakfast café',
+  'Orders came in by phone and chat, and staff copied them out by hand during the morning rush.',
+  'Designed a one-page menu with a pickup time, and built it to load quickly on mobile data.',
+  'The café edits its own menu and prices. Staff read every order from one screen.'],
+ ['Tide Table','Booking calendar for a boat operator',
+  'Trips depend on the tide, so an ordinary booking calendar kept offering times that could not sail.',
+  'Mapped departures to tide data and showed only the trips that can run.',
+  'Guests pick a trip that will go ahead, and the crew plans from the same calendar.'],
+ ['Ruang','Online catalogue for a furniture maker',
+  'Customers asked for sizes and finishes that were buried in a PDF.',
+  'Turned the catalogue into pages with a 3D view of each piece and its true dimensions.',
+  'Every enquiry now arrives with a piece, a size and a finish attached.']];
+$('jobs').innerHTML=JOBS.map(([n,k,a,b,c],i)=>`<details${i?'':' open'}><summary><h3>${n}</h3><span>${k}</span></summary>
+<dl><div><dt>Problem</dt><dd>${a}</dd></div><div><dt>What I did</dt><dd>${b}</dd></div><div><dt>Outcome</dt><dd>${c}</dd></div></dl></details>`).join('');
+
+$('copy').onclick=async e=>{
+  const b=e.currentTarget;
+  try{await navigator.clipboard.writeText($('mail').textContent);b.textContent='Copied'}
+  catch{getSelection().selectAllChildren($('mail'));b.textContent='Selected, now copy it'}
+  setTimeout(()=>b.textContent='Copy email address',2000)};
+
+/* ---------- the sculpture ----------
+   A point is solid only if it lies inside all three letters at once:
+   N seen from the front, A from the side, B from above. */
+const S=.26, E=1-S;                                   // stroke width
+const N=(u,v)=>u<S||u>E||Math.abs(u-(.13+.74*(1-v)))<.17;
+const A=(u,v)=>(u<S||u>E||v>.78||(v>.34&&v<.56))&&Math.min(u,1-u)+(1-v)>.15;
+const B=(u,v)=>(u<S||v<.22||v>.78||(v>.4&&v<.6)||u>E)
+  &&(1-u)+Math.min(v,1-v)>.15&&(1-u)+Math.abs(v-.5)>.08;
+const slope=(u,v)=>(1-u)+Math.min(v,1-v)<.15+3/90||(1-u)+Math.abs(v-.5)<.08+3/90;  // B's angled corners
+const LAYERS=30, G=90, GAP=.12;
+
+const CAPS=['One object, three sides. Drag to turn it.','From the front it reads N.','From the side it reads A.','From above it reads B.'];
+const D=Math.PI/180, POSE=[[-38,27],[0,0],[-90,0],[0,90]].map(p=>p.map(a=>a*D));
+const secs=['top','work','about','contact'].map($), links=[...document.querySelectorAll('header a')];
+const still=matchMedia('(prefers-reduced-motion:reduce)'), small=matchMedia('(max-width:640px)');
+const clamp=x=>Math.min(1,Math.max(0,x)), ease=t=>t*t*(3-2*t);
+
+/* scroll position as a number from 0 (intro) to 3 (contact), resting on each section */
+function place(){
+  const h=innerHeight, ref=small.matches?h*.67:h*.5, w=h*(small.matches?.2:.3);
+  return secs.slice(1).reduce((s,el)=>s+clamp((ref-el.getBoundingClientRect().top+w)/(2*w)),0)}
+let shown=-1;
+function label(p){
+  const i=Math.round(p); if(i===shown)return; shown=i;
+  $('cap').textContent=CAPS[i];
+  links.forEach((a,k)=>k===i-1?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))}
+
+function build(){
+  const css=getComputedStyle(document.documentElement), col=n=>new THREE.Color(css.getPropertyValue(n).trim());
+  const cz=col('--front'), cx=col('--side'), cy=col('--top');
+  const group=new THREE.Group(), mat=new THREE.MeshBasicMaterial({vertexColors:true}), plates=[];
+  /* angled corners are tiny steps: tint them by viewing angle so they look like one smooth face */
+  mat.onBeforeCompile=sh=>{
+    sh.uniforms.cx={value:cx};sh.uniforms.cz={value:cz};
+    sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nattribute float corner;uniform vec3 cx;uniform vec3 cz;')
+      .replace('#include <color_vertex>',`#include <color_vertex>
+        float ax=abs(normalize(modelViewMatrix[0].xyz).z),az=abs(normalize(modelViewMatrix[2].xyz).z);
+        if(corner>.5)vColor.rgb=(cx*ax+cz*az)/max(ax+az,.001);`)};
+  const at=i=>i/G-.5, th=(1-GAP)/LAYERS;
+  for(let l=0;l<LAYERS;l++){
+    const y=(l+.5)/LAYERS, rowN=[], rowA=[];
+    for(let i=0;i<G;i++){const c=(i+.5)/G; rowN.push(N(c,y)); rowA.push(A(1-c,y))}
+    const solid=(i,k)=>i>=0&&k>=0&&i<G&&k<G&&rowN[i]&&rowA[k]&&B((i+.5)/G,1-(k+.5)/G);
+    const bent=(i,k)=>solid(i,k)&&slope((i+.5)/G,1-(k+.5)/G);
+    const pos=[], rgb=[], cor=[];
+    const quad=(a,b,c,d,color,bend=0)=>{for(const p of [a,b,c,a,c,d]){pos.push(...p);cor.push(bend);rgb.push(color.r,color.g,color.b)}};
+    const runs=(test,emit)=>{for(let a=0;a<G;a++){let s=-1;for(let b=0;b<=G;b++){const on=b<G&&test(a,b);if(on&&s<0)s=b;if(!on&&s>=0){emit(a,s,b);s=-1}}}};
+    const h=th/2;
+    runs((k,i)=>solid(i,k),(k,s,e)=>{const x0=at(s),x1=at(e),z0=at(k),z1=at(k+1);
+      quad([x0,h,z1],[x1,h,z1],[x1,h,z0],[x0,h,z0],cy); quad([x0,-h,z0],[x1,-h,z0],[x1,-h,z1],[x0,-h,z1],cy)});
+    for(const f of [0,1])runs((k,i)=>solid(i,k)&&!solid(i,k+1)&&+bent(i,k)===f,(k,s,e)=>{const x0=at(s),x1=at(e),z=at(k+1);quad([x0,-h,z],[x1,-h,z],[x1,h,z],[x0,h,z],cz,f)});
+    for(const f of [0,1])runs((k,i)=>solid(i,k)&&!solid(i,k-1)&&+bent(i,k)===f,(k,s,e)=>{const x0=at(s),x1=at(e),z=at(k);quad([x1,-h,z],[x0,-h,z],[x0,h,z],[x1,h,z],cz,f)});
+    for(const f of [0,1])runs((i,k)=>solid(i,k)&&!solid(i+1,k)&&+bent(i,k)===f,(i,s,e)=>{const z0=at(s),z1=at(e),x=at(i+1);quad([x,-h,z1],[x,-h,z0],[x,h,z0],[x,h,z1],cx,f)});
+    for(const f of [0,1])runs((i,k)=>solid(i,k)&&!solid(i-1,k)&&+bent(i,k)===f,(i,s,e)=>{const z0=at(s),z1=at(e),x=at(i);quad([x,-h,z0],[x,-h,z1],[x,h,z1],[x,h,z0],cx,f)});
+    const g=new THREE.BufferGeometry();
+    g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
+    g.setAttribute('color',new THREE.Float32BufferAttribute(rgb,3));
+    g.setAttribute('corner',new THREE.Float32BufferAttribute(cor,1));
+    const m=new THREE.Mesh(g,mat); m.position.y=y-.5; group.add(m); plates.push(m)}
+  return{group,plates}}
+
+function start(){
+  const canvas=$('view'), stage=$('stage');
+  const gl=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
+  const scene=new THREE.Scene(), cam=new THREE.OrthographicCamera(-1,1,1,-1,.1,10); cam.position.z=4;
+  const {group,plates}=build(); scene.add(group);
+  let now=place(), intro=still.matches?1:0, last=0, raf=0, dx=0, dy=0, held=null;
+
+  function pose(p){
+    const i=Math.min(2,Math.floor(p)), t=p-i, [y0,x0]=POSE[i], [y1,x1]=POSE[i+1], spread=.55;
+    group.rotation.x=x0+(x1-x0)*ease(t)+dy;
+    plates.forEach((m,k)=>{
+      const lag=k/(LAYERS-1), q=ease(clamp(t*(1+spread)-spread*lag));
+      const open=1-ease(clamp(intro*(1+spread)-spread*lag));
+      m.rotation.y=y0+(y1-y0)*q+dx+open*2.6})}
+  function frame(ms){
+    raf=0; const dt=Math.min(.05,(ms-last)/1000||.016); last=ms;
+    const to=place(), k=still.matches?1:1-Math.exp(-dt*9);
+    now+=((still.matches?Math.round(to):to)-now)*k;
+    intro=still.matches?1:Math.min(1,intro+dt/1.6);
+    if(!held){dx-=dx*k;dy-=dy*k}
+    pose(now); label(to); gl.render(scene,cam);
+    const busy=intro<1||Math.abs(to-now)>.0005&&!still.matches||!held&&Math.abs(dx)+Math.abs(dy)>.001;
+    if(busy)wake(); else last=0}
+  const wake=()=>{if(!raf)raf=requestAnimationFrame(frame)};
+  function size(){
+    const w=stage.clientWidth,h=stage.clientHeight,r=small.matches?1.02:.92,a=w/h;
+    gl.setPixelRatio(Math.min(devicePixelRatio||1,2)); gl.setSize(w,h,false);
+    cam.left=-r*Math.max(1,a);cam.right=-cam.left;cam.top=r*Math.max(1,1/a);cam.bottom=-cam.top;cam.updateProjectionMatrix(); wake()}
+  const sizer=new ResizeObserver(size); sizer.observe(stage);
+  addEventListener('scroll',wake,{passive:true});
+  canvas.addEventListener('pointerdown',e=>{held=[e.clientX-dx*200,e.clientY-dy*200];canvas.setPointerCapture(e.pointerId)});
+  canvas.addEventListener('pointermove',e=>{if(!held)return;dx=(e.clientX-held[0])/200;dy=Math.max(-1.2,Math.min(1.2,(e.clientY-held[1])/200));wake()});
+  for(const n of ['pointerup','pointercancel'])canvas.addEventListener(n,()=>{held=null;wake()});
+  canvas.addEventListener('webglcontextlost',()=>document.body.classList.add('no3d'));
+  size()}
+
+try{start()}catch(err){
+  document.body.classList.add('no3d'); $('cap').textContent='';
+}
+}
+</script>
+</body>
+</html>
